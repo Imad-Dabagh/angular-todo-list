@@ -1,1 +1,35 @@
-<h1>Hello World</h1>
+<h1>Todo List</h1>
+
+<ol>
+  <li *ngFor="let item of taches">
+    <ul [ngClass]="{'bg-red': item.rappelles, 'bg-blue': !item.rappelles}">
+      <li>Id: --- {{ item.id }} ---</li>
+      <li>Titre: {{ item.titre }}</li>
+      <li>Date: {{ item.date | dateAgo }} (Origine {{ item.date }})</li>
+      <li>Rappelles: {{ item.rappelles ? 'Oui' : 'Non' }}</li>
+      <li>Priorité: {{ item.priorite }}</li>
+      <li>Description: {{ item.description }}</li>
+    </ul>
+  </li>
+</ol>
+
+<label for="titre">Titre</label>
+<input id="titre" type="text" placeholder="Titre" [(ngModel)]="tache.titre">
+
+<label for="date">Date</label>
+<input id="date" type="datetime-local" [(ngModel)]="tache.date">
+
+<label for="rappelles">Rappelles ?</label>
+<input id="rappelles" type="checkbox" [(ngModel)]="tache.rappelles">
+
+<label for="priorite">Priorité</label>
+<select id="priorite" [(ngModel)]="tache.priorite">
+  <option [ngValue]="1">1</option>
+  <option [ngValue]="2">2</option>
+  <option [ngValue]="3">3</option>
+</select>
+
+<label for="description">Description</label>
+<textarea id="description" placeholder="Description" [(ngModel)]="tache.description"></textarea>
+
+<button type="button" (click)="ajouterTache()">Ajouter</button>
