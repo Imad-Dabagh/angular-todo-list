@@ -13,23 +13,44 @@
   </li>
 </ol>
 
-<label for="titre">Titre</label>
-<input id="titre" type="text" placeholder="Titre" [(ngModel)]="tache.titre">
+<form [formGroup]="tacheForm" (ngSubmit)="ajouterTache()">
+  <div>
+    <label for="titre">Titre</label>
+    <input id="titre" type="text" placeholder="Titre" formControlName="titre">
+    <strong *ngIf="submited && tacheForm.controls['titre'].invalid" class="bg-red">
+      Le titre est obligatoire
+    </strong>
+  </div>
 
-<label for="date">Date</label>
-<input id="date" type="datetime-local" [(ngModel)]="tache.date">
+  <div>
+    <label for="date">Date</label>
+    <input id="date" type="datetime-local" formControlName="date">
+    <strong *ngIf="submited && tacheForm.controls['date'].invalid" class="bg-red">
+      La date est obligatoire
+    </strong>
+  </div>
 
-<label for="rappelles">Rappelles ?</label>
-<input id="rappelles" type="checkbox" [(ngModel)]="tache.rappelles">
+  <div>
+    <label for="rappelles">Rappelles ?</label>
+    <input id="rappelles" type="checkbox" formControlName="rappelles">
+  </div>
 
-<label for="priorite">Priorité</label>
-<select id="priorite" [(ngModel)]="tache.priorite">
-  <option [ngValue]="1">1</option>
-  <option [ngValue]="2">2</option>
-  <option [ngValue]="3">3</option>
-</select>
+  <div>
+    <label for="priorite">Priorité</label>
+    <select id="priorite" formControlName="priorite">
+      <option [ngValue]="1">1</option>
+      <option [ngValue]="2">2</option>
+      <option [ngValue]="3">3</option>
+    </select>
+    <strong *ngIf="submited && tacheForm.controls['priorite'].invalid" class="bg-red">
+      La priorité est obligatoire
+    </strong>
+  </div>
 
-<label for="description">Description</label>
-<textarea id="description" placeholder="Description" [(ngModel)]="tache.description"></textarea>
+  <div>
+    <label for="description">Description</label>
+    <textarea id="description" placeholder="Description" formControlName="description"></textarea>
+  </div>
 
-<button type="button" (click)="ajouterTache()">Ajouter</button>
+  <button type="submit">Ajouter</button>
+</form>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Tache } from './models';
 
 @Component({
@@ -7,29 +8,39 @@ import { Tache } from './models';
   standalone: false,
   styleUrl: './app.component.css'
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   public taches: Tache[] = [];
-  public tache: Tache = this.nouvelleTache();
+  public tacheForm!: FormGroup;
+  public submited: boolean = false;
+
+  ngOnInit(): void {
+    this.tacheForm = new FormGroup({
+      id: new FormControl(null),
+      titre: new FormControl(null, [Validators.required]),
+      description: new FormControl(null),
+      priorite: new FormControl(null, [Validators.required]),
+      date: new FormControl(null, [Validators.required]),
+      rappelles: new FormControl(false)
+    });
+  }
 
   public ajouterTache(): void {
-    if (this.tache.titre === '') {
-      alert('Veuillez remplir le champ');
+    if (this.tacheForm.invalid) {
+      this.submited = true;
       return;
     }
 
-    this.tache.id = Math.floor(Math.random() * 5000);
-    this.taches.push(this.tache);
-    this.tache = this.nouvelleTache();
-  }
-
-  private nouvelleTache(): Tache {
-    return {
-      id: 0,
-      titre: '',
-      description: '',
-      priorite: 3,
-      date: '',
-      rappelles: false
+    const values = this.tacheForm.value;
+    const tache: Tache = {
+      id: Math.floor(Math.random() * 5000),
+      titre: values.titre,
+      description: values.description ?? '',
+      priorite: Number(values.priorite),
+      date: values.date,
+      rappelles: values.rappelles ?? false
     };
+
+    this.taches.push(tache);
+    this.submited = false;
   }
 }
